@@ -19,17 +19,17 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.PlatformTextStyle
 import androidx.compose.ui.unit.dp
-import com.luminate.settings.CustomSwitchButton
 import com.luminate.settings.R
+import com.luminate.settings.component.SettingsComponentData
 
 @Composable
-fun SettingsComponent(name: String, color: Color, icon: Int, switch: Boolean, top: Boolean, bottom: Boolean){
+fun SettingsComponent(componentData: SettingsComponentData){
     var topAmount = 10;
     var bottomAmount = 10;
-    if (!top){topAmount = 0}
-    if (!bottom){bottomAmount = 0}
-    Card (
+    if (!componentData.top) {topAmount = 0}
+    if (!componentData.bottom) {bottomAmount = 0}
 
+    Card (
         shape = RoundedCornerShape(
             topStart = topAmount.dp,
             topEnd = topAmount.dp,
@@ -48,21 +48,22 @@ fun SettingsComponent(name: String, color: Color, icon: Int, switch: Boolean, to
             Card (
                 shape = RoundedCornerShape(4.dp)
             ){
-                Icon(painter = painterResource(icon), tint = Color.White, contentDescription = null, modifier = Modifier
+                Icon(painter = painterResource(componentData.icon), tint = Color.White, contentDescription = null, modifier = Modifier
                     .size(25.dp, 25.dp)
-                    .background(color = color)
+                    .background(color = componentData.color)
                     .padding(4.dp)
                 )
             }
             Spacer(modifier = Modifier.width(10.dp))
-            Text(text = name, style = MaterialTheme.typography.labelMedium.copy(platformStyle = PlatformTextStyle(includeFontPadding = false)), color = MaterialTheme.colorScheme.primary)
+            Text(text = componentData.name, style = MaterialTheme.typography.labelMedium.copy(platformStyle = PlatformTextStyle(includeFontPadding = false)), color = MaterialTheme.colorScheme.primary)
             Spacer(modifier = Modifier.weight(1f))
-            if (!switch){
+            if (!componentData.switch) {
                 Icon(painter = painterResource(R.drawable.arrow), tint = MaterialTheme.colorScheme.tertiary, contentDescription = null, modifier = Modifier
                     .size(20.dp, 20.dp)
                 )
-            }else{
-                CustomSwitchButton(2.dp, 38.dp, 21.dp, false, name)
+            }
+            else {
+                CustomSwitchButton(2.dp, 38.dp, 21.dp, false, componentData.name)
             }
         }
     }
