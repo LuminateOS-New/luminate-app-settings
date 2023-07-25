@@ -69,6 +69,8 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.tooling.preview.PreviewParameter
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import com.luminate.settings.ui.component.AccountComponent
+import com.luminate.settings.ui.component.SettingsComponent
 import com.luminate.settings.ui.theme.SettingsTheme
 
 class MainActivity : ComponentActivity() {
@@ -114,7 +116,7 @@ class MainActivity : ComponentActivity() {
                             modifier = Modifier.fillMaxWidth(),
                         ){
                             item {
-                                addListEntrys()
+                                GetAllMainSettingItems()
                             }
                         }
 
@@ -127,212 +129,49 @@ class MainActivity : ComponentActivity() {
 }
 
 @Composable
-fun addListEntrys(){
+fun GetAllMainSettingItems(){
     AccountComponent(name = "Account name", picture = R.drawable.profile)
+
     Spacer(modifier = Modifier.height(23.dp))
+
     SettingsComponent(name = "WiFi", color = Color(0xFF1965F5), icon = R.drawable.network, switch = true, true, false,  )
     SettingsComponent(name = "Bluetooth", color = Color(0xFF1965F5), icon = R.drawable.bluetooth, switch = true, false, true, )
+
     Spacer(modifier = Modifier.height(23.dp))
+
     SettingsComponent(name = "Connected Devices", color = Color(0xFFF5CE19), icon = R.drawable.earphones, switch = false, true, false, )
     SettingsComponent(name = "Airplane Mode", color = Color(0xFFF5CE19), icon = R.drawable.plane, switch = true, false, true, )
+
     Spacer(modifier = Modifier.height(23.dp))
+
     SettingsComponent(name = "Display", color = Color(0xFF6EF556), icon = R.drawable.smartphone, switch = false, true, false, )
     SettingsComponent(name = "Wallpaper & Style", color = Color(0xFF6EF556), icon = R.drawable.paintbucket, switch = false, false, false, )
     SettingsComponent(name = "Home Screen", color = Color(0xFFB519F5), icon = R.drawable.homeicon, switch = false, false, false, )
     SettingsComponent(name = "Lock Screen", color = Color(0xFFB519F5), icon = R.drawable.lock, switch = false, false, true, )
+
     Spacer(modifier = Modifier.height(23.dp))
+
     SettingsComponent(name = "Notifications", color = Color(0xFFF44918), icon = R.drawable.notifications, switch = false, true, false, )
     SettingsComponent(name = "Sound", color = Color(0xFF5B18F4), icon = R.drawable.sound, switch = false, false, true, )
+
     Spacer(modifier = Modifier.height(23.dp))
+
     SettingsComponent(name = "Security and Privacy", color = Color(0xFF18B4F4), icon = R.drawable.shield, switch = false, true, false, )
     SettingsComponent(name = "Face & Fingerprint", color = Color(0xFF18B4F4), icon = R.drawable.fingerscan, switch = false, false, false, )
     SettingsComponent(name = "Emergency Features", color = Color(0xFFF44918), icon = R.drawable.warning, switch = false, false, true, )
+
     Spacer(modifier = Modifier.height(23.dp))
+
     SettingsComponent(name = "User Wellbeing", color = Color(0xFF18F5CE), icon = R.drawable.heart, switch = false, true, false, )
     SettingsComponent(name = "Device Care", color = Color(0xFF18F5CE), icon = R.drawable.chartcircle, switch = false, false, false, )
     SettingsComponent(name = "Apps", color = Color(0xFF18B4F4), icon = R.drawable.elements, switch = false, false, true, )
+
     Spacer(modifier = Modifier.height(23.dp))
+
     SettingsComponent(name = "Software Update", color = Color(0xFF5B18F4), icon = R.drawable.arrowcircledown, switch = false, true, false, )
     SettingsComponent(name = "About Device", color = Color(0xFF5A5A5A), icon = R.drawable.more, switch = false, false, true, )
+
     Spacer(modifier = Modifier.height(40.dp))
-}
-
-@Composable
-fun AccountComponent(name: String, picture: Int){
-    Card(
-        shape = RoundedCornerShape(10.dp),
-        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.secondary)
-    ) {
-        Box( modifier = Modifier
-            .padding(13.dp)
-        ){
-            Row(verticalAlignment = Alignment.CenterVertically){
-                //profile pic
-                Card(
-                    shape = RoundedCornerShape(100.dp)
-                ) {
-                    Image(painter = painterResource(id = picture), contentDescription = null, modifier = Modifier.
-                    size(52.dp, 52.dp))
-                }
-                Spacer(modifier = Modifier.width(16.dp))
-                //name and luminate acc text
-                Column(
-                    verticalArrangement = Arrangement.Center,
-                ) {
-                    Row(verticalAlignment = Alignment.CenterVertically) {
-                        Text(text = name,  style = MaterialTheme.typography.headlineMedium.copy(platformStyle = PlatformTextStyle(includeFontPadding = false)), color = MaterialTheme.colorScheme.primary)
-                        Spacer(modifier = Modifier.width(6.dp))
-                        Image(painter = painterResource(id = R.drawable.luminateicon), contentDescription = null, modifier = Modifier.
-                                size(14.dp, 14.dp))
-                    }
-                    Text(text = "Luminate Account", style = MaterialTheme.typography.labelSmall.copy(platformStyle = PlatformTextStyle(includeFontPadding = false)), color = MaterialTheme.colorScheme.tertiary)
-                }
-                Spacer(modifier = Modifier.weight(1f))
-                Icon(painter = painterResource(R.drawable.arrow), tint = MaterialTheme.colorScheme.tertiary, contentDescription = null, modifier = Modifier
-                    .size(20.dp, 20.dp)
-                )
-            }
-        }
-    }
-
-
-}
-
-
-@Composable
-fun SettingsComponent(name: String, color: Color, icon: Int, switch: Boolean, top: Boolean, bottom: Boolean){
-    var topAmount = 10;
-    var bottomAmount = 10;
-    if (!top){topAmount = 0}
-    if (!bottom){bottomAmount = 0}
-    Card (
-
-        shape = RoundedCornerShape(
-            topStart = topAmount.dp,
-            topEnd = topAmount.dp,
-            bottomStart = bottomAmount.dp,
-            bottomEnd = bottomAmount.dp
-        ),
-        colors = CardDefaults.cardColors(
-            containerColor = MaterialTheme.colorScheme.secondary
-        )
-            ){
-        Row (
-            verticalAlignment = Alignment.CenterVertically,
-            modifier = Modifier
-                .padding(10.dp)
-        ) {
-            Card (
-                shape = RoundedCornerShape(4.dp)
-            ){
-                Icon(painter = painterResource(icon), tint = Color.White, contentDescription = null, modifier = Modifier
-                    .size(25.dp, 25.dp)
-                    .background(color = color)
-                    .padding(4.dp)
-                )
-            }
-            Spacer(modifier = Modifier.width(10.dp))
-            Text(text = name, style = MaterialTheme.typography.labelMedium.copy(platformStyle = PlatformTextStyle(includeFontPadding = false)), color = MaterialTheme.colorScheme.primary)
-            Spacer(modifier = Modifier.weight(1f))
-            if (!switch){
-                Icon(painter = painterResource(R.drawable.arrow), tint = MaterialTheme.colorScheme.tertiary, contentDescription = null, modifier = Modifier
-                    .size(20.dp, 20.dp)
-                )
-            }else{
-                CustomSwitchButton(2.dp, 38.dp, 21.dp, false, name)
-            }
-        }
-    }
-}
-
-@SuppressLint("RememberReturnType")
-@Composable
-fun CustomSwitchButton(
-    switchPadding: Dp,
-    buttonWidth: Dp,
-    buttonHeight: Dp,
-    value: Boolean,
-    switchid: String
-) {
-
-    val switchSize by remember {
-        mutableStateOf(buttonHeight-switchPadding*2)
-    }
-
-    val interactionSource = remember {
-        MutableInteractionSource()
-    }
-
-    var switchClicked by remember {
-        mutableStateOf(value)
-    }
-
-    var padding by remember {
-        mutableStateOf(0.dp)
-    }
-
-    padding = if (switchClicked) buttonWidth-switchSize-switchPadding*2 else 0.dp
-
-    val animateSize by animateDpAsState(
-        targetValue = if (switchClicked) padding else 0.dp,
-        tween(
-            durationMillis = 100,
-            delayMillis = 0,
-            easing = LinearOutSlowInEasing
-        )
-    )
-
-    Box(
-        modifier = Modifier
-            .width(buttonWidth)
-            .height(buttonHeight)
-            .clip(CircleShape)
-            .background(if (switchClicked) Color(0xFF16E02A) else MaterialTheme.colorScheme.surface)
-            .clickable(
-                interactionSource = interactionSource,
-                indication = null
-            ) {
-
-                switchClicked = !switchClicked
-            }
-    ){
-        Row(modifier = Modifier
-            .fillMaxSize()
-            .padding(switchPadding)) {
-
-            Box(
-                modifier = Modifier
-                    .fillMaxHeight()
-                    .width(animateSize)
-                    .background(Color.Transparent)
-
-            )
-
-            Box(modifier = Modifier
-                .size(switchSize)
-                .clip(CircleShape)
-                .shadow(
-                    elevation = 1.dp,
-                    shape = RoundedCornerShape(10.dp),
-                    ambientColor = Color.Black,
-                    spotColor = Color.Black
-                )
-                .background(Color.White)
-
-            )
-
-        }
-    }
-
-}
-
-
-@Preview(showBackground = false)
-@Composable
-fun GreetingPreview() {
-    SettingsTheme {
-
-    }
 }
 
 @Preview(showBackground = false)
