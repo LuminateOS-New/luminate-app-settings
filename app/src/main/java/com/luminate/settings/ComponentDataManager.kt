@@ -128,7 +128,7 @@ val mainSettingComponents: List<SettingsComponentData> = listOf(
     ),
 
     SettingsComponentData(
-        name = "User Wellbeing",
+        name = "Mental health",
         color = Color(0xFF18F5CE),
         icon = R.drawable.heart,
         switch = false,

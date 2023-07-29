@@ -70,7 +70,7 @@ fun SettingsUI(
                 }
 
                 // Loop over list and create setting components
-                items(settingsComponentDatas.size) { settingsComponentDatas.forEach{ componentData ->
+                items(1) { settingsComponentDatas.forEach{ componentData ->
                     SettingsComponent(componentData = componentData)
 
                     // Check for spacing
