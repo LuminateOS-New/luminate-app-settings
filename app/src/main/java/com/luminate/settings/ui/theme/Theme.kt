@@ -1,5 +1,6 @@
 package com.luminate.settings.ui.theme
 
+import android.annotation.SuppressLint
 import android.app.Activity
 import android.os.Build
 import androidx.compose.foundation.isSystemInDarkTheme
@@ -42,6 +43,7 @@ private val LightColorScheme = lightColorScheme(
     */
 )
 
+@SuppressLint("SuspiciousIndentation")
 @Composable
 fun SettingsTheme(
     darkTheme: Boolean = isSystemInDarkTheme(),
@@ -61,7 +63,7 @@ fun SettingsTheme(
     if (!view.isInEditMode) {
       SideEffect {
         val window = (view.context as Activity).window
-          if (darkTheme) window.statusBarColor = Color(0xFFFBF1FF).toArgb() else window.statusBarColor = Color(0xFFFBF1FF).toArgb()
+          if (darkTheme) window.statusBarColor = Color(0xFF130D16).toArgb() else window.statusBarColor = Color(0xFFFBF1FF).toArgb()
 
         WindowCompat.getInsetsController(window, view).isAppearanceLightStatusBars = darkTheme
       }
