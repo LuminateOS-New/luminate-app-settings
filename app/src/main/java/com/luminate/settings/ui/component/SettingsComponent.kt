@@ -22,6 +22,7 @@ import androidx.compose.ui.text.PlatformTextStyle
 import androidx.compose.ui.unit.dp
 import com.luminate.settings.R
 import com.luminate.settings.component.SettingsComponentData
+import com.luminate.settings.ui.theme.FontStyles
 
 @Composable
 fun SettingsComponent(componentData: SettingsComponentData){
@@ -56,7 +57,8 @@ fun SettingsComponent(componentData: SettingsComponentData){
                 )
             }
             Spacer(modifier = Modifier.width(10.dp))
-            Text(text = componentData.name, style = MaterialTheme.typography.labelMedium.copy(platformStyle = PlatformTextStyle(includeFontPadding = false)), color = MaterialTheme.colorScheme.primary)
+
+            Text(text = componentData.name, style = FontStyles().text(MaterialTheme.colorScheme.primary))
             Spacer(modifier = Modifier.weight(1f))
             if (!componentData.switch) {
                 Icon(painter = painterResource(R.drawable.arrow), tint = MaterialTheme.colorScheme.tertiary, contentDescription = null, modifier = Modifier

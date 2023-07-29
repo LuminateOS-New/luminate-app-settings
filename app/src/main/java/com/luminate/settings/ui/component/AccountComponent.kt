@@ -22,6 +22,7 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.PlatformTextStyle
 import androidx.compose.ui.unit.dp
 import com.luminate.settings.R
+import com.luminate.settings.ui.theme.FontStyles
 
 @Composable
 fun AccountComponent(name: String, picture: Int){
@@ -46,12 +47,12 @@ fun AccountComponent(name: String, picture: Int){
                     verticalArrangement = Arrangement.Center,
                 ) {
                     Row(verticalAlignment = Alignment.CenterVertically) {
-                        Text(text = name,  style = MaterialTheme.typography.headlineMedium.copy(platformStyle = PlatformTextStyle(includeFontPadding = false)), color = MaterialTheme.colorScheme.primary)
+                        Text(text = name,  style = FontStyles().h2(color = MaterialTheme.colorScheme.primary))
                         Spacer(modifier = Modifier.width(6.dp))
                         Image(painter = painterResource(id = R.drawable.luminateicon), contentDescription = null, modifier = Modifier.
                         size(14.dp, 14.dp))
                     }
-                    Text(text = "Luminate Account", style = MaterialTheme.typography.labelSmall.copy(platformStyle = PlatformTextStyle(includeFontPadding = false)), color = MaterialTheme.colorScheme.tertiary)
+                    Text(text = "Luminate Account", style = FontStyles().smallText(MaterialTheme.colorScheme.tertiary))
                 }
                 Spacer(modifier = Modifier.weight(1f))
                 Icon(painter = painterResource(R.drawable.arrow), tint = MaterialTheme.colorScheme.tertiary, contentDescription = null, modifier = Modifier

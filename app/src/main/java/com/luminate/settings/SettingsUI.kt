@@ -25,6 +25,7 @@ import androidx.compose.ui.unit.dp
 import com.luminate.settings.component.SettingsComponentData
 import com.luminate.settings.ui.component.AccountComponent
 import com.luminate.settings.ui.component.SettingsComponent
+import com.luminate.settings.ui.theme.FontStyles
 
 @Composable
 fun SettingsUI(
@@ -46,7 +47,7 @@ fun SettingsUI(
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.SpaceBetween,
             ) {
-                Text(text = "Settings", style = MaterialTheme.typography.headlineLarge, color = MaterialTheme.colorScheme.primary)
+                Text(text = "Settings", style = FontStyles().h1(MaterialTheme.colorScheme.primary))
                 Card (
                     shape = RoundedCornerShape(90.dp)
                 ) {
@@ -60,11 +61,13 @@ fun SettingsUI(
 
             }
 
+
             LazyColumn(
                 modifier = Modifier.fillMaxWidth(),
             ){
                 // Account Component and spacing for it
                 item {
+                    Spacer(modifier = Modifier.height(23.dp))
                     AccountComponent(name = "Account name", picture = R.drawable.profile)
                     Spacer(modifier = Modifier.height(23.dp))
                 }
